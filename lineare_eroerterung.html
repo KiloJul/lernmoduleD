@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Die Lineare Erörterung</title>
+<style>
+:root {
+  --bg: #0d1b2a;
+  --surface: #1a2d42;
+  --surface2: #243447;
+  --accent: #00c9b1;
+  --accent2: #ff6b6b;
+  --text: #e8f4f8;
+  --text-muted: #8baabf;
+  --border: #2d4a63;
+  --success: #4caf50;
+  --warn: #ffd166;
+  --col-e: #5c9eff;
+  --col-h: #00c9b1;
+  --col-s: #ff8c69;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  background: var(--surface);
+  border-bottom: 2px solid var(--accent);
+  padding: 14px 24px;
+  text-align: center;
+}
+header h1 {
+  font-size: 1.35rem;
+  color: var(--accent);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+/* TABS */
+.tabs {
+  display: flex;
+  background: var(--surface);
+  padding: 0 14px;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+
+.tab-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  padding: 11px 15px;
+  cursor: pointer;
+  font-size: 0.84rem;
+  border-bottom: 3px solid transparent;
+  transition: all 0.18s;
+  font-family: inherit;
+  white-space: nowrap;
+}
+.tab-btn:hover { color: var(--text); }
+.tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+.tab-content { display: none; padding: 22px 18px; max-width: 860px; margin: 0 auto; }
+.tab-content.active { display: block; }
+
+/* MERKBOX */
+.merkbox {
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+  border-left: 4px solid var(--accent);
+}
+.merkbox h2 {
+  font-size: 0.8rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 10px;
+}
+.merkbox p { line-height: 1.65; font-size: 0.93rem; }
+.merkbox ul { padding-left: 20px; line-height: 1.85; font-size: 0.93rem; margin-top: 8px; }
+
+.example-block {
+  background: var(--surface2);
+  border-radius: 8px;
+  padding: 13px 16px;
+  margin-top: 12px;
+  font-size: 0.9rem;
+  color: #c8e6f5;
+  line-height: 1.65;
+  font-style: italic;
+}
+
+/* STRUCTURE FLOW */
+.structure-flow {
+  display: flex;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.flow-part {
+  flex: 1;
+  padding: 14px 10px;
+  text-align: center;
+}
+.flow-part h3 { font-size: 0.88rem; margin-bottom: 5px; }
+.flow-part p { font-size: 0.76rem; color: rgba(255,255,255,0.6); line-height: 1.4; }
+.flow-e { background: rgba(92,158,255,0.18); border: 1px solid rgba(92,158,255,0.35); }
+.flow-h { background: rgba(0,201,177,0.18); border-top: 1px solid rgba(0,201,177,0.35); border-bottom: 1px solid rgba(0,201,177,0.35); }
+.flow-s { background: rgba(255,140,105,0.18); border: 1px solid rgba(255,140,105,0.35); }
+
+/* EXERCISE BOX */
+.exercise-box {
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+}
+.exercise-title {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.badge {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  padding: 2px 9px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text-muted);
+}
+.ex-lead {
+  font-size: 0.91rem;
+  margin-bottom: 14px;
+  line-height: 1.55;
+}
+
+/* CHECKBOX EXERCISE */
+.check-options { display: flex; flex-direction: column; gap: 8px; }
+.check-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  background: var(--surface2);
+  border-radius: 8px;
+  padding: 10px 13px;
+  cursor: pointer;
+  border: 1.5px solid var(--border);
+  transition: border-color 0.15s, background 0.15s;
+  user-select: none;
+}
+.check-option:hover { border-color: var(--text-muted); }
+.check-option.selected { border-color: var(--accent); background: rgba(0,201,177,0.1); }
+.check-option.co-correct { border-color: var(--success); background: rgba(76,175,80,0.13); pointer-events: none; }
+.check-option.co-wrong { border-color: var(--accent2); background: rgba(255,107,107,0.13); pointer-events: none; }
+.check-option.co-missed { border-color: var(--warn); background: rgba(255,209,102,0.1); pointer-events: none; }
+
+.check-box {
+  width: 18px; height: 18px;
+  border-radius: 4px;
+  border: 2px solid var(--border);
+  flex-shrink: 0; margin-top: 1px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem;
+  transition: all 0.15s;
+}
+.selected .check-box { border-color: var(--accent); background: var(--accent); color: #0d1b2a; }
+.co-correct .check-box { border-color: var(--success); background: var(--success); color: #fff; }
+.co-wrong .check-box { border-color: var(--accent2); background: var(--accent2); color: #fff; }
+.co-missed .check-box { border-color: var(--warn); color: var(--warn); }
+
+.check-option-text { flex: 1; font-size: 0.91rem; line-height: 1.5; }
+.co-note { font-size: 0.77rem; margin-top: 4px; display: none; }
+.co-correct .co-note { display: block; color: var(--success); }
+.co-wrong .co-note { display: block; color: var(--accent2); }
+.co-missed .co-note { display: block; color: var(--warn); }
+
+/* RICHTIG / FALSCH */
+.rf-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  background: var(--surface2); border-radius: 8px; padding: 11px 13px;
+  margin-bottom: 8px; border: 1.5px solid var(--border); transition: border-color 0.2s;
+}
+.rf-item.correct { border-color: var(--success); }
+.rf-item.wrong   { border-color: var(--accent2); }
+.rf-text { flex: 1; font-size: 0.91rem; line-height: 1.5; }
+.rf-buttons { display: flex; gap: 6px; flex-shrink: 0; }
+.rf-btn {
+  padding: 5px 11px; border-radius: 16px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text-muted); cursor: pointer; font-size: 0.8rem;
+  font-family: inherit; transition: all 0.15s; white-space: nowrap;
+}
+.rf-btn:hover { border-color: var(--text-muted); color: var(--text); }
+.rf-btn.sel-r { background: rgba(0,201,177,0.25); border-color: var(--accent); color: var(--accent); }
+.rf-btn.sel-f { background: rgba(255,107,107,0.25); border-color: var(--accent2); color: var(--accent2); }
+
+/* FEHLER FINDEN */
+.fehler-hint {
+  font-size: 0.87rem;
+  color: var(--text-muted);
+  margin-bottom: 13px;
+  line-height: 1.5;
+  background: rgba(255,209,102,0.1);
+  border: 1px solid rgba(255,209,102,0.28);
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+.fehler-text-wrap {
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  line-height: 2.1;
+  font-size: 0.93rem;
+}
+.fs {
+  display: inline;
+  padding: 2px 3px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.13s;
+}
+.fs:hover { background: rgba(255,255,255,0.07); }
+.fs.fs-sel     { background: rgba(255,209,102,0.32); outline: 1.5px solid var(--warn); border-radius: 4px; }
+.fs.fs-hit     { background: rgba(76,175,80,0.28);   outline: 1.5px solid var(--success); border-radius: 4px; cursor: default; }
+.fs.fs-miss    { background: rgba(255,107,107,0.22); outline: 1.5px solid var(--accent2); border-radius: 4px; cursor: default; }
+.fs.fs-skipped { background: rgba(255,209,102,0.18); outline: 1.5px dashed var(--warn); border-radius: 4px; cursor: default; }
+
+.error-expl-box {
+  background: var(--surface2); border-radius: 8px;
+  padding: 11px 14px; margin-top: 10px;
+  font-size: 0.82rem; line-height: 1.55;
+  border-left: 3px solid var(--accent2);
+  display: none;
+}
+.error-expl-box.show { display: block; }
+.error-expl-box strong { color: var(--accent2); }
+
+/* ACTION ROW */
+.action-row {
+  display: flex; gap: 10px; align-items: center;
+  flex-wrap: wrap; margin-top: 14px;
+}
+.check-btn {
+  padding: 9px 22px; border-radius: 8px; border: none;
+  cursor: pointer; font-family: inherit; font-size: 0.88rem;
+  background: var(--accent); color: #0d1b2a; font-weight: 700;
+  letter-spacing: 0.03em; transition: opacity 0.15s;
+}
+.check-btn:hover { opacity: 0.87; }
+.reset-btn {
+  padding: 9px 18px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--surface2);
+  color: var(--text-muted); cursor: pointer; font-family: inherit;
+  font-size: 0.88rem; transition: border-color 0.15s;
+}
+.reset-btn:hover { border-color: var(--text-muted); color: var(--text); }
+.score-display {
+  padding: 7px 16px; background: var(--surface);
+  border-radius: 8px; border: 1px solid var(--accent);
+  color: var(--accent); font-weight: 700; font-size: 0.88rem;
+}
+
+/* ÜBEN TAB */
+.ueben-piece {
+  display: flex; align-items: flex-start; gap: 12px;
+  background: var(--surface); border-radius: 10px;
+  padding: 12px 14px; margin-bottom: 8px;
+  border: 1.5px solid var(--border); transition: border-color 0.2s;
+}
+.ueben-piece.correct { border-color: var(--success); }
+.ueben-piece.wrong   { border-color: var(--accent2); }
+.ueben-text { flex: 1; font-size: 0.92rem; line-height: 1.5; }
+.ueben-buttons { display: flex; gap: 6px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
+.ueben-btn {
+  padding: 4px 11px; border-radius: 16px;
+  border: 1px solid var(--border); background: var(--surface2);
+  color: var(--text-muted); cursor: pointer; font-size: 0.78rem;
+  font-family: inherit; transition: all 0.15s; white-space: nowrap;
+}
+.ueben-btn:hover { border-color: var(--text-muted); color: var(--text); }
+.ueben-btn.sel-e { background: rgba(92,158,255,0.28); border-color: var(--col-e); color: var(--col-e); font-weight: 600; }
+.ueben-btn.sel-h { background: rgba(0,201,177,0.28); border-color: var(--col-h); color: var(--col-h); font-weight: 600; }
+.ueben-btn.sel-s { background: rgba(255,140,105,0.28); border-color: var(--col-s); color: var(--col-s); font-weight: 600; }
+.ueben-hint { font-size: 0.8rem; align-self: center; flex-shrink: 0; width: 100px; text-align: right; }
+.ueben-piece.correct .ueben-hint { color: var(--success); }
+.ueben-piece.wrong   .ueben-hint { color: var(--accent2); }
+
+@media (max-width: 580px) {
+  .structure-flow { flex-direction: column; }
+  .rf-item, .ueben-piece { flex-direction: column; }
+  .ueben-buttons { width: 100%; }
+  .ueben-btn { flex: 1; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<header><h1>Die Lineare Erörterung</h1></header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('merktext',this)">📖 Merktext</button>
+  <button class="tab-btn" onclick="switchTab('einleitung',this)">✏️ Einleitung</button>
+  <button class="tab-btn" onclick="switchTab('hauptteil',this)">📝 Hauptteil</button>
+  <button class="tab-btn" onclick="switchTab('schluss',this)">🎯 Schluss</button>
+  <button class="tab-btn" onclick="switchTab('ueben',this)">🧩 Üben</button>
+</div>
+
+<!-- ======= TAB 1: MERKTEXT ======= -->
+<div id="tab-merktext" class="tab-content active">
+
+  <div class="merkbox">
+    <h2>Was ist eine lineare Erörterung?</h2>
+    <p>In einer linearen Erörterung vertrittst du <strong>eine Meinung</strong>. Du sammelst Argumente nur <em>für eine Seite</em> und überzeugst den Leser davon. Du nennst also nicht Pro und Kontra, sondern argumentierst klar in eine Richtung.</p>
+  </div>
+
+  <div class="structure-flow">
+    <div class="flow-part flow-e">
+      <h3 style="color:var(--col-e)">① Einleitung</h3>
+      <p>Einstieg · Thema vorstellen · These ankündigen</p>
+    </div>
+    <div class="flow-part flow-h">
+      <h3 style="color:var(--col-h)">② Hauptteil</h3>
+      <p>Argumente von schwach → stark · Behauptung + Begründung + Beispiel</p>
+    </div>
+    <div class="flow-part flow-s">
+      <h3 style="color:var(--col-s)">③ Schluss</h3>
+      <p>Zusammenfassung · Meinung wiederholen · Appell</p>
+    </div>
+  </div>
+
+  <div class="merkbox" style="border-left-color:var(--col-e)">
+    <h2 style="color:var(--col-e)">Die Einleitung</h2>
+    <p>Die Einleitung hat drei Aufgaben:</p>
+    <ul>
+      <li><strong>Einstieg:</strong> Neugier wecken – mit einer Frage, einem Beispiel oder einem Erlebnis aus dem Alltag</li>
+      <li><strong>Thema vorstellen:</strong> Worum geht es? Was wird diskutiert?</li>
+      <li><strong>These:</strong> Deine eigene Meinung klar ankündigen</li>
+    </ul>
+    <div class="example-block">
+      „Jeden Morgen liegt das Smartphone auf dem Tisch. Ob in der Bahn oder beim Einkaufen – überall sieht man Menschen mit dem Handy. In vielen Schulen wird diskutiert, ob Schüler ihr Smartphone im Unterricht benutzen dürfen. <strong>Ich bin der Meinung, dass Smartphones in der Schule verboten werden sollten.</strong>"
+    </div>
+  </div>
+
+  <div class="merkbox" style="border-left-color:var(--col-h)">
+    <h2 style="color:var(--col-h)">Der Hauptteil</h2>
+    <p>Im Hauptteil nennst du deine Argumente. Wichtige Regeln:</p>
+    <ul>
+      <li>Argumente werden <strong>von schwach zu stark</strong> gesteigert – das stärkste Argument kommt <strong>zuletzt</strong></li>
+      <li>Jedes Argument: <strong>Behauptung → Begründung → Beispiel</strong></li>
+      <li>Mindestens zwei Argumente</li>
+      <li>Formelle Sprache – nicht bei jedem Satz „Ich finde …"</li>
+    </ul>
+  </div>
+
+  <div class="merkbox" style="border-left-color:var(--col-s)">
+    <h2 style="color:var(--col-s)">Der Schluss</h2>
+    <p>Der Schluss rundet die Erörterung ab. Wichtig: <strong>Keine neuen Argumente</strong> mehr einführen!</p>
+    <ul>
+      <li>Kurze Zusammenfassung der wichtigsten Argumente</li>
+      <li>Eigene Meinung (These) noch einmal klar nennen</li>
+      <li>Appell oder Ausblick: Was soll passieren? Was wäre wünschenswert?</li>
+    </ul>
+  </div>
+
+  <div class="merkbox" style="border-left-color:var(--text-muted)">
+    <h2 style="color:var(--text-muted)">Merke</h2>
+    <p>Einleitung → Hauptteil → Schluss. Argumente steigern (schwach → stark). Formelle Sprache. Im Schluss keine neuen Ideen.</p>
+  </div>
+
+</div>
+
+<!-- ======= TAB 2: EINLEITUNG ======= -->
+<div id="tab-einleitung" class="tab-content">
+
+  <div class="exercise-box">
+    <div class="exercise-title">🔗 Übung 1 <span class="badge">Zuordnung</span></div>
+    <p class="ex-lead">Was gehört in die <strong>Einleitung</strong>? Wähle alle richtigen Aussagen aus.</p>
+    <div class="check-options" id="el-opts"></div>
+    <div class="action-row">
+      <button class="check-btn" onclick="checkCB('el')">Auswerten</button>
+      <button class="reset-btn" onclick="resetCB('el')">Wiederholen</button>
+      <span id="el-score"></span>
+    </div>
+  </div>
+
+  <div class="exercise-box">
+    <div class="exercise-title">🔍 Übung 2 <span class="badge">Fehler finden</span></div>
+    <div class="fehler-hint">Klicke auf die Sätze, die <strong>Fehler enthalten</strong> oder <strong>nicht in die Einleitung gehören</strong>. Es gibt genau 3 Fehler.</div>
+    <div class="fehler-text-wrap" id="ff-einleitung-wrap"></div>
+    <div id="ff-einleitung-expls"></div>
+    <div class="action-row">
+      <button class="check-btn" onclick="checkFF('einleitung')">Auswerten</button>
+      <button class="reset-btn" onclick="resetFF('einleitung')">Wiederholen</button>
+      <span id="ff-einleitung-score"></span>
+    </div>
+  </div>
+
+</div>
+
+<!-- ======= TAB 3: HAUPTTEIL ======= -->
+<div id="tab-hauptteil" class="tab-content">
+
+  <div class="exercise-box">
+    <div class="exercise-title">✅ Übung 1 <span class="badge">Richtig / Falsch</span></div>
+    <p class="ex-lead">Was stimmt über den <strong>Hauptteil</strong>? Klicke auf Richtig oder Falsch.</p>
+    <div id="ht-rf"></div>
+    <div class="action-row">
+      <button class="check-btn" onclick="checkRF('ht')">Auswerten</button>
+      <button class="reset-btn" onclick="resetRF('ht')">Wiederholen</button>
+      <span id="ht-rf-score"></span>
+    </div>
+  </div>
+
+  <div class="exercise-box">
+    <div class="exercise-title">🔍 Übung 2 <span class="badge">Fehler finden</span></div>
+    <div class="fehler-hint">Klicke auf die Sätze, die <strong>Fehler enthalten</strong> oder <strong>nicht in den Hauptteil gehören</strong>. Es gibt genau 3 Fehler.</div>
+    <div class="fehler-text-wrap" id="ff-hauptteil-wrap"></div>
+    <div id="ff-hauptteil-expls"></div>
+    <div class="action-row">
+      <button class="check-btn" onclick="checkFF('hauptteil')">Auswerten</button>
+      <button class="reset-btn" onclick="resetFF('hauptteil')">Wiederholen</button>
+      <span id="ff-hauptteil-score"></span>
+    </div>
+  </div>
+
+</div>
+
+<!-- ======= TAB 4: SCHLUSS ======= -->
+<div id="tab-schluss" class="tab-content">
+
+  <div class="exercise-box">
+    <div class="exercise-title">🔗 Übung 1 <span class="badge">Zuordnung</span></div>
+    <p class="ex-lead">Was gehört in den <strong>Schluss</strong>? Wähle alle richtigen Aussagen aus.</p>
+    <div class="check-options" id="sl-opts"></div>
+    <div class="action-row">
+      <button class="check-btn" onclick="checkCB('sl')">Auswerten</button>
+      <button class="reset-btn" onclick="resetCB('sl')">Wiederholen</button>
+      <span id="sl-score"></span>
+    </div>
+  </div>
+
+  <div class="exercise-box">
+    <div class="exercise-title">🔍 Übung 2 <span class="badge">Fehler finden</span></div>
+    <div class="fehler-hint">Klicke auf die Sätze, die <strong>Fehler enthalten</strong> oder <strong>nicht in den Schluss gehören</strong>. Es gibt genau 3 Fehler.</div>
+    <div class="fehler-text-wrap" id="ff-schluss-wrap"></div>
+    <div id="ff-schluss-expls"></div>
+    <div class="action-row">
+      <button class="check-btn" onclick="checkFF('schluss')">Auswerten</button>
+      <button class="reset-btn" onclick="resetFF('schluss')">Wiederholen</button>
+      <span id="ff-schluss-score"></span>
+    </div>
+  </div>
+
+</div>
+
+<!-- ======= TAB 5: ÜBEN ======= -->
+<div id="tab-ueben" class="tab-content">
+
+  <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:18px; line-height:1.6;">
+    Unten siehst du Abschnitte aus einer Erörterung zum Thema <strong>„Sollten Schulen Hausaufgaben abschaffen?"</strong>.<br>
+    Ordne jeden Abschnitt zu: <span style="color:var(--col-e); font-weight:600">Einleitung</span>, <span style="color:var(--col-h); font-weight:600">Hauptteil</span> oder <span style="color:var(--col-s); font-weight:600">Schluss</span>.
+  </p>
+
+  <div id="ueben-container"></div>
+
+  <div class="action-row">
+    <button class="check-btn" onclick="checkUeben()">Auswerten</button>
+    <button class="reset-btn" onclick="resetUeben()">Wiederholen</button>
+    <span id="ueben-score"></span>
+  </div>
+
+</div>
+
+<script>
+
+// ===== TAB SWITCHING =====
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ===== DATA =====
+
+const cbData = {
+  el: [
+    { text: "Einen interessanten Einstieg schreiben (z.B. eine Frage, ein Alltagsbeispiel)", ok: true,  note: "Richtig. Ein guter Einstieg weckt die Neugier des Lesers." },
+    { text: "Alle Argumente ausführlich erklären und begründen",                              ok: false, note: "Falsch. Argumente gehören in den Hauptteil, nicht in die Einleitung." },
+    { text: "Das Thema vorstellen: Worum geht es?",                                          ok: true,  note: "Richtig. Das Thema muss in der Einleitung klar benannt werden." },
+    { text: "Die eigene Meinung (These) am Ende der Einleitung ankündigen",                  ok: true,  note: "Richtig. Die These am Ende der Einleitung sagt, welche Position du vertrittst." },
+    { text: "Ein Fazit ziehen und alle Punkte abschließend zusammenfassen",                  ok: false, note: "Falsch. Zusammenfassungen gehören in den Schluss." },
+    { text: "Den Leser durch eine Frage oder ein Beispiel neugierig machen",                 ok: true,  note: "Richtig. Neugier ist eine der wichtigsten Aufgaben der Einleitung." },
+  ],
+  sl: [
+    { text: "Die eigene Meinung (These) noch einmal klar nennen",                            ok: true,  note: "Richtig. Die These aus der Einleitung wird im Schluss bestätigt und bekräftigt." },
+    { text: "Neue Argumente einführen, die noch nicht erwähnt wurden",                       ok: false, note: "Falsch. Im Schluss werden keine neuen Argumente mehr eingeführt." },
+    { text: "Die wichtigsten Argumente kurz zusammenfassen",                                 ok: true,  note: "Richtig. Eine kurze Zusammenfassung zeigt dem Leser, was du bewiesen hast." },
+    { text: "Einen Appell oder Ausblick formulieren",                                        ok: true,  note: "Richtig. Ein Appell (z.B. eine Forderung) rundet die Erörterung ab." },
+    { text: "Sehr umgangssprachliche Ausdrücke verwenden (z.B. 'Also, das war's!')",         ok: false, note: "Falsch. Eine Erörterung ist ein formeller Text – auch am Ende." },
+    { text: "Den Schluss mit Signalwörtern wie 'Zusammenfassend' oder 'Insgesamt' beginnen",ok: true,  note: "Richtig. Solche Wörter zeigen klar, dass der Schluss beginnt." },
+  ]
+};
+
+const rfData = {
+  ht: [
+    { text: "Die Argumente werden von schwach zu stark geordnet. Das stärkste Argument kommt zuletzt.", correct: "r" },
+    { text: "Das stärkste Argument kommt zuerst, damit der Leser sofort überzeugt ist.",               correct: "f" },
+    { text: "Jedes Argument besteht aus Behauptung, Begründung und Beispiel.",                         correct: "r" },
+    { text: "Im Hauptteil kann man Geschichten erzählen, die nichts mit dem Thema zu tun haben.",      correct: "f" },
+    { text: "Man sollte mindestens zwei Argumente im Hauptteil nennen.",                               correct: "r" },
+    { text: "Im Hauptteil darf man auch Argumente der Gegenseite nennen und widerlegen.",              correct: "r" },
+  ]
+};
+
+const ffData = {
+  einleitung: [
+    { t: "Smartphones sind heute aus unserem Alltag kaum noch wegzudenken.", err: false },
+    { t: "Ich werde jetzt meine Meinung sagen, weil das mein Lieblingsthema ist.", err: true,
+      expl: "Zu informell und ich-zentriert. Die Einleitung soll das Thema vorstellen – nicht über persönliche Vorlieben berichten." },
+    { t: "Ob in der U-Bahn oder beim Einkaufen – überall sieht man Menschen mit dem Handy in der Hand.", err: false },
+    { t: "Haustiere sind auch sehr beliebt bei Jugendlichen.", err: true,
+      expl: "Kein Bezug zum Thema. Dieser Satz hat in dieser Erörterung nichts zu suchen." },
+    { t: "In vielen Schulen wird diskutiert, ob Schüler ihr Smartphone im Unterricht verwenden dürfen.", err: false },
+    { t: "Ich bin der Meinung, dass Smartphones in der Schule verboten werden sollten.", err: false },
+    { t: "Außerdem stören Handys die Konzentration, weil man immer auf Nachrichten wartet.", err: true,
+      expl: "Argumente mit Begründung gehören in den Hauptteil – nicht in die Einleitung!" },
+  ],
+  hauptteil: [
+    { t: "Das stärkste Argument gegen Smartphones in der Schule ist folgendes:", err: true,
+      expl: "Fehler! Argumente werden von schwach zu stark gesteigert. Das stärkste Argument kommt zuletzt, nicht zuerst." },
+    { t: "Smartphones lenken vom Unterricht ab.", err: false },
+    { t: "Das liegt daran, dass Schüler ständig Nachrichten erhalten und darauf reagieren möchten.", err: false },
+    { t: "Außerdem kann ich mir gut vorstellen, dass es toll wäre, wenn alle einfach ihr Handy weglegen.", err: true,
+      expl: "Zu vage und umgangssprachlich ('toll wäre'). Ein Argument braucht eine klare Behauptung, Begründung und ein Beispiel." },
+    { t: "Ein weiteres Argument ist, dass Smartphones zu Cybermobbing führen können.", err: false },
+    { t: "Wenn Schüler im Unterricht filmen, können andere Mitschüler bloßgestellt werden.", err: false },
+    { t: "Also, kurz gesagt: Smartphones sind einfach böse und müssen weg.", err: true,
+      expl: "Zu umgangssprachlich ('einfach böse'). Außerdem gehören Zusammenfassungen in den Schluss, nicht in den Hauptteil." },
+  ],
+  schluss: [
+    { t: "Zusammenfassend lässt sich sagen, dass Smartphones in der Schule mehr schaden als nützen.", err: false },
+    { t: "Wie gezeigt wurde, lenken sie ab und können zu Mobbing führen.", err: false },
+    { t: "Übrigens haben Smartphones auch eine sehr gute Kamera und viele nützliche Apps.", err: true,
+      expl: "Im Schluss werden keine neuen Informationen oder Argumente mehr eingeführt. Das gehört in den Hauptteil." },
+    { t: "Ich bin daher der Meinung, dass Schulen klare Regeln für den Umgang mit Smartphones einführen sollten.", err: false },
+    { t: "Ich finde das gut. Also, tschüss!", err: true,
+      expl: "Viel zu umgangssprachlich. Eine Erörterung ist ein formeller Text – auch am Ende." },
+    { t: "Ein guter erster Schritt wäre zum Beispiel ein Handyverbot während des Unterrichts.", err: false },
+    { t: "Und außerdem sollten Lehrer selbst alle Handys abgeben und keine sozialen Medien nutzen.", err: true,
+      expl: "Neues Argument im Schluss – das gehört in den Hauptteil." },
+  ]
+};
+
+const uebenData = [
+  { t: "Jeden Abend sitzen viele Kinder stundenlang über Büchern und Heften und machen Hausaufgaben.", c: "e" },
+  { t: "Das Thema Hausaufgaben beschäftigt Schüler, Eltern und Lehrer gleichermaßen.", c: "e" },
+  { t: "Ich bin der Meinung, dass Hausaufgaben abgeschafft werden sollten.", c: "e" },
+  { t: "Hausaufgaben sind stressig, weil viele Schüler nach der Schule keine Energie mehr haben.", c: "h" },
+  { t: "Zum Beispiel schlafen Kinder mit vielen Hausaufgaben oft weniger als sieben Stunden pro Nacht.", c: "h" },
+  { t: "Das wichtigste Argument gegen Hausaufgaben ist, dass sie ungerecht sind.", c: "h" },
+  { t: "Kinder aus einkommensschwachen Familien haben weniger Unterstützung zu Hause, was zu schlechteren Ergebnissen führt.", c: "h" },
+  { t: "Zusammenfassend lässt sich sagen, dass Hausaufgaben mehr schaden als nützen.", c: "s" },
+  { t: "Schulen sollten Hausaufgaben abschaffen und die Lernzeit stattdessen vollständig in den Unterricht verlegen.", c: "s" },
+];
+
+// ===== CHECKBOX =====
+let cbState = {};
+
+function buildCB(id) {
+  cbState[id] = new Array(cbData[id].length).fill(false);
+  const wrap = document.getElementById(id + '-opts');
+  wrap.innerHTML = '';
+  document.getElementById(id + '-score').innerHTML = '';
+  cbData[id].forEach((item, i) => {
+    const d = document.createElement('div');
+    d.className = 'check-option';
+    d.id = `co-${id}-${i}`;
+    d.onclick = () => toggleCB(id, i);
+    d.innerHTML = `<div class="check-box" id="cb-${id}-${i}"></div>
+      <div><div class="check-option-text">${item.text}</div>
+      <div class="co-note" id="cn-${id}-${i}">${item.note}</div></div>`;
+    wrap.appendChild(d);
+  });
+}
+
+function toggleCB(id, i) {
+  cbState[id][i] = !cbState[id][i];
+  const el = document.getElementById(`co-${id}-${i}`);
+  const cb = document.getElementById(`cb-${id}-${i}`);
+  if (!el.classList.contains('co-correct') && !el.classList.contains('co-wrong') && !el.classList.contains('co-missed')) {
+    el.classList.toggle('selected', cbState[id][i]);
+    cb.textContent = cbState[id][i] ? '✓' : '';
+  }
+}
+
+function checkCB(id) {
+  let correct = 0;
+  const total = cbData[id].filter(x => x.ok).length;
+  cbData[id].forEach((item, i) => {
+    const el = document.getElementById(`co-${id}-${i}`);
+    const cb = document.getElementById(`cb-${id}-${i}`);
+    el.classList.remove('selected','co-correct','co-wrong','co-missed');
+    const sel = cbState[id][i];
+    if (item.ok && sel)   { el.classList.add('co-correct'); cb.textContent = '✓'; correct++; }
+    else if (!item.ok && sel) { el.classList.add('co-wrong');   cb.textContent = '✗'; }
+    else if (item.ok && !sel) { el.classList.add('co-missed');  cb.textContent = '!'; }
+    else { cb.textContent = ''; }
+  });
+  document.getElementById(id + '-score').innerHTML =
+    `<span class="score-display">${correct} von ${total} richtig</span>`;
+}
+
+function resetCB(id) { buildCB(id); }
+
+// ===== RICHTIG / FALSCH =====
+let rfState = {};
+
+function buildRF(id) {
+  rfState[id] = new Array(rfData[id].length).fill(null);
+  const wrap = document.getElementById(id + '-rf');
+  wrap.innerHTML = '';
+  document.getElementById(id + '-rf-score').innerHTML = '';
+  rfData[id].forEach((item, i) => {
+    const d = document.createElement('div');
+    d.className = 'rf-item';
+    d.id = `rf-${id}-${i}`;
+    d.innerHTML = `<div class="rf-text">${item.text}</div>
+      <div class="rf-buttons">
+        <button class="rf-btn" id="rfr-${id}-${i}" onclick="selectRF('${id}',${i},'r')">Richtig</button>
+        <button class="rf-btn" id="rff-${id}-${i}" onclick="selectRF('${id}',${i},'f')">Falsch</button>
+      </div>`;
+    wrap.appendChild(d);
+  });
+}
+
+function selectRF(id, i, val) {
+  rfState[id][i] = val;
+  document.getElementById(`rfr-${id}-${i}`).className = 'rf-btn' + (val === 'r' ? ' sel-r' : '');
+  document.getElementById(`rff-${id}-${i}`).className = 'rf-btn' + (val === 'f' ? ' sel-f' : '');
+  document.getElementById(`rf-${id}-${i}`).classList.remove('correct','wrong');
+}
+
+function checkRF(id) {
+  let correct = 0;
+  rfData[id].forEach((item, i) => {
+    const el = document.getElementById(`rf-${id}-${i}`);
+    el.classList.remove('correct','wrong');
+    if (rfState[id][i] === null) return;
+    if (rfState[id][i] === item.correct) { el.classList.add('correct'); correct++; }
+    else el.classList.add('wrong');
+  });
+  document.getElementById(id + '-rf-score').innerHTML =
+    `<span class="score-display">${correct} von ${rfData[id].length} richtig</span>`;
+}
+
+function resetRF(id) { buildRF(id); }
+
+// ===== FEHLER FINDEN =====
+let ffState = {};
+
+function buildFF(sec) {
+  ffState[sec] = new Set();
+  const wrap = document.getElementById(`ff-${sec}-wrap`);
+  const expl = document.getElementById(`ff-${sec}-expls`);
+  wrap.innerHTML = '';
+  expl.innerHTML = '';
+  document.getElementById(`ff-${sec}-score`).innerHTML = '';
+
+  ffData[sec].forEach((item, i) => {
+    const sp = document.createElement('span');
+    sp.className = 'fs';
+    sp.id = `fs-${sec}-${i}`;
+    sp.textContent = item.t + ' ';
+    sp.onclick = () => toggleFF(sec, i);
+    wrap.appendChild(sp);
+
+    if (item.err) {
+      const box = document.createElement('div');
+      box.className = 'error-expl-box';
+      box.id = `fe-${sec}-${i}`;
+      box.innerHTML = `<strong>Fehler:</strong> ${item.expl}`;
+      expl.appendChild(box);
+    }
+  });
+}
+
+function toggleFF(sec, i) {
+  const el = document.getElementById(`fs-${sec}-${i}`);
+  if (el.classList.contains('fs-hit') || el.classList.contains('fs-miss') || el.classList.contains('fs-skipped')) return;
+  if (ffState[sec].has(i)) {
+    ffState[sec].delete(i);
+    el.className = 'fs';
+  } else {
+    ffState[sec].add(i);
+    el.className = 'fs fs-sel';
+  }
+}
+
+function checkFF(sec) {
+  const data = ffData[sec];
+  let correct = 0;
+  const total = data.filter(x => x.err).length;
+
+  data.forEach((item, i) => {
+    const el = document.getElementById(`fs-${sec}-${i}`);
+    const sel = ffState[sec].has(i);
+    el.classList.remove('fs-sel','fs-hit','fs-miss','fs-skipped');
+
+    if (item.err && sel) {
+      el.classList.add('fs-hit');
+      document.getElementById(`fe-${sec}-${i}`).classList.add('show');
+      correct++;
+    } else if (!item.err && sel) {
+      el.classList.add('fs-miss');
+    } else if (item.err && !sel) {
+      el.classList.add('fs-skipped');
+      document.getElementById(`fe-${sec}-${i}`).classList.add('show');
+    }
+  });
+
+  document.getElementById(`ff-${sec}-score`).innerHTML =
+    `<span class="score-display">${correct} von ${total} Fehlern gefunden</span>`;
+}
+
+function resetFF(sec) { buildFF(sec); }
+
+// ===== ÜBEN =====
+let uebenState = {};
+
+function buildUeben() {
+  uebenState = {};
+  uebenData.forEach((_, i) => uebenState[i] = null);
+  const wrap = document.getElementById('ueben-container');
+  wrap.innerHTML = '';
+  document.getElementById('ueben-score').innerHTML = '';
+
+  uebenData.forEach((item, i) => {
+    const d = document.createElement('div');
+    d.className = 'ueben-piece';
+    d.id = `up-${i}`;
+    d.innerHTML = `
+      <div class="ueben-text">${item.t}</div>
+      <div class="ueben-buttons">
+        <button class="ueben-btn" id="ub-${i}-e" onclick="selectUeben(${i},'e')">Einleitung</button>
+        <button class="ueben-btn" id="ub-${i}-h" onclick="selectUeben(${i},'h')">Hauptteil</button>
+        <button class="ueben-btn" id="ub-${i}-s" onclick="selectUeben(${i},'s')">Schluss</button>
+      </div>
+      <div class="ueben-hint" id="uh-${i}"></div>
+    `;
+    wrap.appendChild(d);
+  });
+}
+
+function selectUeben(i, val) {
+  uebenState[i] = val;
+  ['e','h','s'].forEach(v => {
+    document.getElementById(`ub-${i}-${v}`).className = 'ueben-btn' + (v === val ? ' sel-' + v : '');
+  });
+  document.getElementById(`up-${i}`).classList.remove('correct','wrong');
+  document.getElementById(`uh-${i}`).textContent = '';
+}
+
+function checkUeben() {
+  const labels = { e: 'Einleitung', h: 'Hauptteil', s: 'Schluss' };
+  let correct = 0;
+  uebenData.forEach((item, i) => {
+    const sel = uebenState[i];
+    const el = document.getElementById(`up-${i}`);
+    const hint = document.getElementById(`uh-${i}`);
+    el.classList.remove('correct','wrong');
+    if (sel === null) { hint.textContent = ''; return; }
+    if (sel === item.c) {
+      el.classList.add('correct');
+      hint.textContent = '✓';
+      hint.style.color = 'var(--success)';
+      correct++;
+    } else {
+      el.classList.add('wrong');
+      hint.textContent = '→ ' + labels[item.c];
+      hint.style.color = 'var(--accent2)';
+    }
+  });
+  document.getElementById('ueben-score').innerHTML =
+    `<span class="score-display">${correct} von ${uebenData.length} richtig</span>`;
+}
+
+function resetUeben() { buildUeben(); }
+
+// ===== INIT =====
+buildCB('el');
+buildCB('sl');
+buildRF('ht');
+buildFF('einleitung');
+buildFF('hauptteil');
+buildFF('schluss');
+buildUeben();
+
+</script>
+</body>
+</html>
